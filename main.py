@@ -1,14 +1,19 @@
 # m * a = F - L - G = dm * drivstoffenergi * dt - l * v**v - m*g
 import numpy as np
 import matplotlib.pyplot as plt
+import math
 
 escape_velocity = 11200
 
 def Luftkoeffisient(h):
-    Skala_h = (h // 8500) + 1
-    if Skala_h >= 12: 
+    if (h > 100000):
         return 0
-    p = 1.225 * (2.72**(-h/Skala_h)) # Lufttethet ish
+    H = 8500
+    p0 = 1.225  
+
+    p = p0 * math.exp(-h / H) # Magisk formell jeg fikk fra KI for lufttetthet
+
+    # 0.3 er en tilfeldig verdi jeg valgte basert på annen kode jeg har sett
     return 0.3 * p
 
 def Luftmotstand(v, k):
@@ -40,8 +45,8 @@ def FireTheRocket(drivstoff):
 
     drivstoff_kraft = 5000
     drivstoff_bruk = ((Gravitasjonskraft(m, 9.81)) / drivstoff_kraft) * 1.5 # Hvor mange kg / s drivstoff burde skipet bruke
-    
-    while (y > 0 and v < escape_velocity and t < 10000): 
+ 
+    while (y > 0 and t < 1000): 
 
         FThrust = 0
         delta_m = 0        
@@ -91,7 +96,8 @@ while True:
         break
     else:        
         drivstoff = drivstoff * 2
-    
+        
+  
 fig, axes = plt.subplots(1, 4, figsize=(13, 4))
 
 axes[0].plot(t_array, y_array, color='orange', linewidth=2, label='posisjon')
@@ -100,7 +106,7 @@ axes[0].set_ylabel("Høyde (m)")
 axes[0].grid(True, linestyle='--')
 axes[0].legend()
 
-axes[1].plot(t_array, a_array, color='blue', linewidth=2, label='akkselerasjon')
+axes[1].plot(t_array, a_array, color='blue', linewidth=2, label='akselerasjon')
 axes[1].set_xlabel("Tid (sekund)")
 axes[1].set_ylabel("a (m/s**2)")
 axes[1].grid(True, linestyle='--')
